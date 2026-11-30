@@ -26,3 +26,6 @@ footer{color:#667085;font-size:.85rem;text-align:center}
 #list li{padding:8px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #list li.active{background:var(--accent);color:#fff}
 @media(max-width:700px){.app{grid-template-columns:1fr}}
+
+#list li{cursor:pointer}
+#list li:hover:not(.active){background:var(--card)}
