@@ -21,3 +21,14 @@ pad.addEventListener('input', () => {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { saveState.textContent = 'Saved locally'; }, 400);
 });
+
+// Build 04: Word and character count
+const count = document.getElementById('count');
+function updateCount() {
+  const t = pad.value.trim();
+  const words = t ? t.split(/\s+/).length : 0;
+  count.textContent = `${words} words, ${pad.value.length} chars`;
+}
+pad.addEventListener('input', updateCount);
+pad.addEventListener('noteload', updateCount);
+updateCount();
