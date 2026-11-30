@@ -32,3 +32,24 @@ function updateCount() {
 pad.addEventListener('input', updateCount);
 pad.addEventListener('noteload', updateCount);
 updateCount();
+
+// Build 05: Sidebar with new notes
+const list = document.getElementById('list');
+function renderList() {
+  list.innerHTML = '';
+  notes.forEach(n => {
+    const li = document.createElement('li');
+    li.textContent = n.title || 'Untitled';
+    if (n === current) li.className = 'active';
+    li.onclick = () => openNote(n);
+    list.appendChild(li);
+  });
+}
+function openNote(n) { current = n; pad.value = n.body; pad.dispatchEvent(new Event('noteload')); renderList(); }
+document.getElementById('newNote').onclick = () => {
+  const n = { id: Date.now(), title: 'Untitled', body: '' };
+  notes.unshift(n); save(); openNote(n);
+};
+renderList();
+
+// Build 06: Click a note to switch

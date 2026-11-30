@@ -19,3 +19,13 @@ button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--line);b
 button{cursor:pointer}
 button:hover{border-color:var(--accent)}
 footer{color:#667085;font-size:.85rem;text-align:center}
+
+.app{grid-template-columns:220px 1fr}
+.side{display:flex;flex-direction:column;gap:8px}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:8px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#list li.active{background:var(--accent);color:#fff}
+@media(max-width:700px){.app{grid-template-columns:1fr}}
+
+#list li{cursor:pointer}
+#list li:hover:not(.active){background:var(--card)}
