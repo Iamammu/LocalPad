@@ -29,5 +29,3 @@ footer{color:#667085;font-size:.85rem;text-align:center}
 
 #list li{cursor:pointer}
 #list li:hover:not(.active){background:var(--card)}
-
-#title{flex:1;min-width:120px}
