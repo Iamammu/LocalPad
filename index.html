@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalPad - Local-First Developer Scratchpad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>LocalPad</h1>
+  <p class="tag">An open-source, local-first scratchpad for developers. Your notes never leave your browser.</p>
+  <nav class="nav"></nav>
+</header>
+<main>
+  <section class="cards">
+    <div class="card"><h3>Local-first</h3><p>Notes live in your browser. No account, no server.</p></div>
+    <div class="card"><h3>Built for developers</h3><p>A monospace editor for snippets, commands and quick ideas.</p></div>
+    <div class="card"><h3>Open source</h3><p>MIT licensed. Fork it, change it, ship it.</p></div>
+  </section>
+  <h2>Try it now</h2>
+  <section class="app">
+    <div class="editor">
+      <div class="toolbar"></div>
+      <textarea id="pad" spellcheck="false" placeholder="Paste a snippet, jot down a command, or write a thought..."></textarea>
+      <div class="status"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>LocalPad &middot; MIT License &middot; &copy; <span id="year"></span></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
