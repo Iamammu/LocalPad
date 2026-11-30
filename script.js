@@ -53,3 +53,10 @@ document.getElementById('newNote').onclick = () => {
 renderList();
 
 // Build 06: Click a note to switch
+// Build 07: Delete note
+document.getElementById('delNote').onclick = () => {
+  if (!confirm('Delete this note?')) return;
+  notes = notes.filter(n => n !== current);
+  if (!notes.length) notes.push({ id: Date.now(), title: 'Untitled', body: '' });
+  save(); openNote(notes[0]);
+};
