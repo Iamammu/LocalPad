@@ -41,7 +41,6 @@ function renderList() {
     const li = document.createElement('li');
     li.textContent = n.title || 'Untitled';
     if (n === current) li.className = 'active';
-    li.onclick = () => openNote(n);
     list.appendChild(li);
   });
 }
@@ -51,5 +50,3 @@ document.getElementById('newNote').onclick = () => {
   notes.unshift(n); save(); openNote(n);
 };
 renderList();
-
-// Build 06: Click a note to switch
