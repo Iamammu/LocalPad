@@ -60,9 +60,3 @@ document.getElementById('delNote').onclick = () => {
   if (!notes.length) notes.push({ id: Date.now(), title: 'Untitled', body: '' });
   save(); openNote(notes[0]);
 };
-
-// Build 08: Editable note title
-const title = document.getElementById('title');
-title.value = current.title;
-title.addEventListener('input', () => { current.title = title.value; save(); renderList(); });
-pad.addEventListener('noteload', () => { title.value = current.title; });
