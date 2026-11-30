@@ -12,3 +12,12 @@ pad.addEventListener('input', () => {
   current.body = pad.value;
   save();
 });
+
+// Build 03: Save status indicator
+const saveState = document.getElementById('saveState');
+let saveTimer;
+pad.addEventListener('input', () => {
+  saveState.textContent = 'Saving...';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveState.textContent = 'Saved locally'; }, 400);
+});
