@@ -96,3 +96,11 @@ pad.addEventListener('keydown', e => {
   pad.setRangeText('  ', pad.selectionStart, pad.selectionEnd, 'end');
   pad.dispatchEvent(new Event('input'));
 });
+
+// Build 14: Copy to clipboard
+const copyBtn = document.getElementById('copy');
+copyBtn.onclick = async () => {
+  await navigator.clipboard.writeText(pad.value);
+  copyBtn.textContent = 'Copied!';
+  setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
+};
