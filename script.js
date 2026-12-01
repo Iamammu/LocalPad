@@ -73,4 +73,8 @@ themeBtn.onclick = () => {
   const dark = document.body.dataset.theme !== 'dark';
   document.body.dataset.theme = dark ? 'dark' : '';
   themeBtn.textContent = dark ? 'Light' : 'Dark';
+  localStorage.setItem('localpad.theme', dark ? 'dark' : 'light');
 };
+
+// Build 10: Remember theme choice
+if (localStorage.getItem('localpad.theme') === 'dark') themeBtn.click();
