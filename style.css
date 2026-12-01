@@ -31,3 +31,6 @@ footer{color:#667085;font-size:.85rem;text-align:center}
 #list li:hover:not(.active){background:var(--card)}
 
 #title{flex:1;min-width:120px}
+
+body[data-theme=dark]{--bg:#0f1419;--fg:#e6edf3;--card:#1a212b;--line:#2d3744;--accent:#58a6ff}
+body[data-theme=dark] #list li.active{color:#0f1419}
