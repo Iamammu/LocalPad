@@ -66,3 +66,11 @@ const title = document.getElementById('title');
 title.value = current.title;
 title.addEventListener('input', () => { current.title = title.value; save(); renderList(); });
 pad.addEventListener('noteload', () => { title.value = current.title; });
+
+// Build 09: Dark and light theme toggle
+const themeBtn = document.getElementById('theme');
+themeBtn.onclick = () => {
+  const dark = document.body.dataset.theme !== 'dark';
+  document.body.dataset.theme = dark ? 'dark' : '';
+  themeBtn.textContent = dark ? 'Light' : 'Dark';
+};
