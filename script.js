@@ -82,3 +82,9 @@ if (localStorage.getItem('localpad.theme') === 'dark') themeBtn.click();
 
 // Build 11: Search notes
 document.getElementById('search').addEventListener('input', renderList);
+
+// Build 12: Language selector per note
+const lang = document.getElementById('lang');
+lang.value = current.lang || 'text';
+lang.onchange = () => { current.lang = lang.value; save(); };
+pad.addEventListener('noteload', () => { lang.value = current.lang || 'text'; });
