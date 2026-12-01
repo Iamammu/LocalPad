@@ -37,7 +37,8 @@ updateCount();
 const list = document.getElementById('list');
 function renderList() {
   list.innerHTML = '';
-  notes.forEach(n => {
+  const q = document.getElementById('search').value.toLowerCase();
+  notes.filter(n => (n.title + n.body).toLowerCase().includes(q)).forEach(n => {
     const li = document.createElement('li');
     li.textContent = n.title || 'Untitled';
     if (n === current) li.className = 'active';
@@ -78,3 +79,6 @@ themeBtn.onclick = () => {
 
 // Build 10: Remember theme choice
 if (localStorage.getItem('localpad.theme') === 'dark') themeBtn.click();
+
+// Build 11: Search notes
+document.getElementById('search').addEventListener('input', renderList);
