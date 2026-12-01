@@ -104,3 +104,14 @@ copyBtn.onclick = async () => {
   copyBtn.textContent = 'Copied!';
   setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
 };
+
+// Build 15: Download note as file
+const EXT = { text: 'txt', js: 'js', py: 'py', sql: 'sql', json: 'json', sh: 'sh', html: 'html' };
+function downloadFile(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById('download').onclick = () =>
+  downloadFile((current.title || 'note') + '.' + (EXT[current.lang] || 'txt'), pad.value, 'text/plain');

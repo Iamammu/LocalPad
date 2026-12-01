@@ -4,7 +4,7 @@ A local-first developer scratchpad. Open source, no account, no server. Your not
 
 Built with plain HTML, CSS, and JavaScript. No frameworks, no build step.
 
-> Current build: Feature 14 of 22
+> Current build: Feature 15 of 22
 
 ## Features
 
@@ -24,6 +24,7 @@ Built with plain HTML, CSS, and JavaScript. No frameworks, no build step.
 
 ### Import, export, and sharing
 - Copy a note to the clipboard in one click
+- Download a note as a file, with the right extension for its language
 
 ### Interface
 - Landing page with project overview and a live try-it editor, responsive layout
