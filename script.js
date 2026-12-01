@@ -88,3 +88,11 @@ const lang = document.getElementById('lang');
 lang.value = current.lang || 'text';
 lang.onchange = () => { current.lang = lang.value; save(); };
 pad.addEventListener('noteload', () => { lang.value = current.lang || 'text'; });
+
+// Build 13: Tab key inserts spaces
+pad.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  pad.setRangeText('  ', pad.selectionStart, pad.selectionEnd, 'end');
+  pad.dispatchEvent(new Event('input'));
+});
